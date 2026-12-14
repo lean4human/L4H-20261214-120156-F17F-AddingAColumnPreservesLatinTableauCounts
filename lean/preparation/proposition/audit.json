@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空列表同时满足弱递减和逐部正性，含零的非空列表不满足正性。",
+      "clause": "partition-domain",
+      "conclusion": "有效行长表恰好给出冻结题面中的分拆。",
+      "definitions": "Pairwise 的有序关系要求列表中较后的部不大于较前的部。正性条件检查每个部。",
+      "dependencies": "此处只用 List.Pairwise、自然数序和列表成员关系。",
+      "hypotheses": "目标显式要求 IsPartition，不以宽性或已有填法缩小分拆域。",
+      "nonvacuity": "空列表和只含一个正部的列表均符合定义。",
+      "quantifiers": "目标对任意自然数列表量化，由 IsPartition 选取分拆。",
+      "scope_and_credit": "README 第 15 行首句和 Target 第 3–5 行逐字命中。覆盖论文第 3 页第 2 节的分拆和行数定义，以及冻结题面明确纳入的空分拆。https://arxiv.org/pdf/2610.29291v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非空分拆有原行数和原行数加一两个选择。空分拆对应零和一。",
+      "clause": "column-height",
+      "conclusion": "保持原猜想的两种列高和全称范围。",
+      "definitions": "列表长度等于原分拆的行数，等于共轭首部数出的正部个数。",
+      "dependencies": "只用列表长度、自然数序及后继。",
+      "hypotheses": "Lean 使用原行数为含等号的下界，用原行数加一为含等号的上界。",
+      "nonvacuity": "对任意合法分拆均可选择其行数作为列高，也可选择再加一。",
+      "quantifiers": "目标全称量化行长表和自然数列高。题面的整数列高由下界保证非负。",
+      "scope_and_credit": "README 第 5 行的列高短语和 Target 第 25–28 行逐字命中。覆盖猜想 6.2 的共轭首部界，不把第 4 页宽性结果的适用条件带入目标。https://arxiv.org/pdf/2610.29291v1#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "较小列高追加零行，较大列高追加一行。原图为空时分别为空图和单格图。",
+      "clause": "column-addition",
+      "conclusion": "该列表实现缺部补零的逐项和。原有部的顺序保留，末尾单位部保持弱递减和正性。",
+      "definitions": "原有行长用 Nat.succ 各加一。List.replicate 生成列高减原行数个单位部，再拼到表尾。",
+      "dependencies": "只用 List.map、Nat.succ、List.replicate、拼接和自然数减法。",
+      "hypotheses": "因为列高至少等于原行数，自然数减法在比较范围内没有截断造成的差异。",
+      "nonvacuity": "原分拆为单格时，两种输出分别是长度为二的单行和行长为二、一的两行。",
+      "quantifiers": "对给定分拆和满足两界的每个列高构造新行长表。",
+      "scope_and_credit": "README 第 5 行从 set 到底行说明的片段和 Target 第 19–21 行逐字命中。覆盖论文第 4 页的逐项加法与第 12 页两个列高的实例化。https://arxiv.org/pdf/2610.29291v1#page=4 https://arxiv.org/pdf/2610.29291v1#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空形状的行列约束自动满足，单格形状只容许符号一。较短行没有其范围之外的列。",
+      "clause": "latin-fillings",
+      "conclusion": "固定位置上的有限填法与题面的共轭型拉丁填法一一对应。",
+      "definitions": "每个值是本行行长所界定的有限下标，加一得到正整数符号。行定义域和值域大小相等，因此行单射遍历本行全套符号。逐个符号递推可反向推出行内全套符号。较短行已被较小符号填满，每个符号的共轭重数恰好等于仍可容纳它的行数，每行至多用一次，所以每个够长的行恰用一次。",
+      "dependencies": "需要有限等基数集合间单射的满射性。所给 Source.lean 第 168–172、234–235 行的 FiniteLatin 和 sourceEquiv 是有限载体和整数填法对应的旁证。",
+      "hypotheses": "相等的列下标和相等的符号下标要求行号相同，等价于不同两行在同一列不能重复符号。反向换算把各个正整数符号减一。",
+      "nonvacuity": "形状为单行两格时，两种符号排列分别是合法而不同的固定位置填法。",
+      "quantifiers": "逐行检查行内单射，并量化两行及其有效列下标。",
+      "scope_and_credit": "README 第 15 行从共轭型定义到列条件的片段和 Target 第 7–13 行逐字命中。覆盖论文第 4 页定义 2.5 及其紧随段落。https://arxiv.org/pdf/2610.29291v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无填法时基数为零，空形状恰有一张空表。",
+      "clause": "full-count",
+      "conclusion": "每种格子填法计一次。交换等长行或等长列后所得的不同格子填法各自计入。",
+      "definitions": "Nat.card 取有限位置函数约束子类型的自然数基数。属性不为同一填法增加额外元素。",
+      "dependencies": "计数依赖 Tableaux 的固定位置有限载体和 Mathlib 的 Nat.card。",
+      "hypotheses": "行号、各行的列号和符号都取自有限类型，因此全部填法和其合法子类型有限。",
+      "nonvacuity": "单行两格的两种合法固定位置填法均计入。",
+      "quantifiers": "针对每个形状统计其所有符合条件的固定格子填法。",
+      "scope_and_credit": "README 第 15 行末句和 Target 第 15–17 行逐字命中。第 7 页第 4 节开头定义全计数，第 10 页命题 4.8 给出与约化计数的换算。https://arxiv.org/pdf/2610.29291v1#page=7 https://arxiv.org/pdf/2610.29291v1#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "结论覆盖两个端点及空分拆。高列结果中删去只填一的单格底行给出到低列结果的单射，能用高列情形推出低列情形。该单射比较两个加列结果。",
+      "clause": "count-inequality",
+      "conclusion": "原形状计数小于等于加列形状计数，和 README 的大于等于写法等价。",
+      "definitions": "不等号两侧使用同一个全计数定义。右侧使用加列后的行长表。",
+      "dependencies": "目标使用上述定义及自然数序。源论文命题 5.1 的删行论证与两个新形状的单射一致。所供 Counting.lean 第 385–386 行的 conjecture63_integer 比较的是另一形状族的计数等式。",
+      "hypotheses": "三个前提分别要求分拆、列高下界和列高上界。无计数正性、分拆宽性或计算尺寸限制。",
+      "nonvacuity": "单格原形状计数为一，两个合法加列结果的计数分别为二和一，分别满足严格比较和等号。",
+      "quantifiers": "任取满足前提的分拆与列高，对每一组都要求计数比较。",
+      "scope_and_credit": "README 第 7 行和 Target 第 23–30 行逐字命中。目标注释标明论文及猜想编号，六位提出者和版本出处见 README 第 11 行及登记文献。对应论文第 12 页猜想 6.2 的计数结论。https://arxiv.org/pdf/2610.29291v1#page=12",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ff9cc03b27b76fe2b2cdf4a0ec758fa78e8b3b7ae97cfba2e4b470a222bb0b5",
+  "repository": "lean4human/L4H-20261214-120156-F17F-AddingAColumnPreservesLatinTableauCounts",
+  "reviewer_operation": "site-review-kZjikBHNPafZpgQsvMXji2i3ofU65IpLJe80RIlW0vA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结版为登记修订 1，提交 bfeade1f274d2a580a518f2b6cff69276f2ab2b0。README 第 1、5–7、11、15 行的标题、陈述、来源和假设与登记正文及业务原稿逐字一致。登记正文的中英文标题、陈述、来源和假设与业务原稿相同。冻结 Target 的 UTF-8 字节含末尾换行，与业务原稿的 Target、业务请求解码后的 Lean 文本和登记解码后的 Lean 文本一致。其 SHA-256 与冻结坐标及前次回执一致，业务请求和 PDF 的 SHA-256 也与前次回执一致。每个证据对均在对应冻结文件内查得逐字连续命中，其覆盖位置及语义写在下列逐条审计中。\n\n论文第 12 页第 6 节原句按 KaTeX 转写为 “Conjecture 6.2. If $\\lambda=(1)^k+\\mu$ with $\\mu'_1\\le k\\le \\mu'_1+1$, then $\\operatorname{LT}(\\lambda)\\ge\\operatorname{LT}(\\mu)$.” 紧邻上文为 “The following similar conjecture is of interest and verified computationally through $n\\le 22$, though it is less effective for proving Latinness.” 两句是本文的来源引句。第 6 节开头同样将计算范围记为大小至 22 的分拆。开放状态对应 2026 年 10 月 21 日的第一版。第 6.1 条对宽分拆的非末部增长一格作比较，第 6.3 条给出特定形状族的确切计数。https://arxiv.org/pdf/2610.29291v1#page=12\n\nREADME 第 11 行、登记中的 authors 和 original-conjecture 的 origin.proposers 均按论文首页印刷署名列出 Spencer Daugherty、Michaela Fahnestock、Shawn Huxtable、Michael Larson、Nourah Al Munayes、Storey Peacock。采用首页印刷的 Fahnestock 拼写。登记的第一条引用为原猜想，第二条引用为开放状态与计算范围。第 12 页的论文 AI Declaration 是全篇披露，猜想行的署名依据仍为论文作者栏。https://arxiv.org/pdf/2610.29291v1#page=1 https://arxiv.org/pdf/2610.29291v1#page=12\n\n登记的第三条引用对应第 4 页第 2 节逐项相加及定义 2.5，第四条引用对应第 7 页第 4 节开头的全计数。第 4 页第 2 节回顾条目第二项将宽分拆加上高度至共轭首部加一的列后仍宽的结论归于文献 [6]。第 12 页文献 [6] 为 Chow、Fan、Goemans 和 Vondrak 在 2003 年发表的合著。这项先前贡献的结论是宽性保持，论文六位作者提出的猜想 6.2 比较拉丁表的全计数。https://arxiv.org/pdf/2610.29291v1#page=4 https://arxiv.org/pdf/2610.29291v1#page=7 https://arxiv.org/pdf/2610.29291v1#page=12",
+  "source_digest": "1d8504b43c86827dc13e4802c1c05d9d3fc2fff0bc54e7d5a5ed04bc566b0281",
+  "target_id": "proposition"
+}
