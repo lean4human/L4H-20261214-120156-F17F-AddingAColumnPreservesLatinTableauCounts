@@ -9,5 +9,38 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-120156-F17F-AddingAColumnPreservesLatinTableauCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e47c5985372cc9125421a999f33ba116b2568150fd2511cf2532f1f7bf49f5fa",
+      "source": {
+        "revision": "bfeade1f274d2a580a518f2b6cff69276f2ab2b0",
+        "path": "README.md",
+        "sha256": "1d8504b43c86827dc13e4802c1c05d9d3fc2fff0bc54e7d5a5ed04bc566b0281",
+        "authors": [
+          "Spencer Daugherty",
+          "Michaela Fahnestock",
+          "Shawn Huxtable",
+          "Michael Larson",
+          "Nourah Al Munayes",
+          "Storey Peacock"
+        ],
+        "locator": "Section 6, Conjecture 6.2, printed and PDF page 12.",
+        "prior_credit": "The six paper authors posed this conjecture and report computational verification through size 22. Their preliminaries recall the earlier preservation of wideness under column addition, credited to Chow, Fan, Goemans and Vondrak."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\mu$ be any partition with $h=\\ell(\\mu)$ parts. For an integer column height $k$ with $h\\le k\\le h+1$, set $\\lambda=(1)^k+\\mu$, where $(1)^k$ has $k$ parts equal to $1$. The sum is componentwise with missing parts taken as zero. For $k=h$ this lengthens each row by one box. For $k=h+1$ it also appends a bottom row of length $1$. Show that\n\n$$\\operatorname{LT}(\\lambda)\\ge \\operatorname{LT}(\\mu).$$",
+          "title": "Latin tableau counts after adding a column (Daugherty et al., Conjecture 6.2)",
+          "value": "The target makes the comparison of full counts precise for both permitted column heights. It identifies the exact family of fillings counted on each side."
+        },
+        "zh": {
+          "statement": "设 $\\mu$ 为任意分拆，共有 $h=\\ell(\\mu)$ 个部。对满足 $h\\le k\\le h+1$ 的整数列高 $k$，令 $\\lambda=(1)^k+\\mu$，其中 $(1)^k$ 是由 $k$ 个 $1$ 组成的分拆。逐项相加时，缺失的部视为零。当 $k=h$ 时，每个原有行延长一格。当 $k=h+1$ 时，还在底部增添一个长度为 $1$ 的行。证明\n\n$$\\operatorname{LT}(\\lambda)\\ge \\operatorname{LT}(\\mu).$$",
+          "title": "Daugherty 等人关于拉丁表加列计数的猜想 6.2",
+          "value": "形式化明确给出两种允许列高下的全计数比较，并固定不等式两侧所计数的填表。"
+        }
+      }
+    }
+  }
 }
