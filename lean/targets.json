@@ -12,23 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e47c5985372cc9125421a999f33ba116b2568150fd2511cf2532f1f7bf49f5fa",
-      "source": {
-        "revision": "bfeade1f274d2a580a518f2b6cff69276f2ab2b0",
-        "path": "README.md",
-        "sha256": "1d8504b43c86827dc13e4802c1c05d9d3fc2fff0bc54e7d5a5ed04bc566b0281",
-        "authors": [
-          "Spencer Daugherty",
-          "Michaela Fahnestock",
-          "Shawn Huxtable",
-          "Michael Larson",
-          "Nourah Al Munayes",
-          "Storey Peacock"
-        ],
-        "locator": "Section 6, Conjecture 6.2, printed and PDF page 12.",
-        "prior_credit": "The six paper authors posed this conjecture and report computational verification through size 22. Their preliminaries recall the earlier preservation of wideness under column addition, credited to Chow, Fan, Goemans and Vondrak."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\mu$ be any partition with $h=\\ell(\\mu)$ parts. For an integer column height $k$ with $h\\le k\\le h+1$, set $\\lambda=(1)^k+\\mu$, where $(1)^k$ has $k$ parts equal to $1$. The sum is componentwise with missing parts taken as zero. For $k=h$ this lengthens each row by one box. For $k=h+1$ it also appends a bottom row of length $1$. Show that\n\n$$\\operatorname{LT}(\\lambda)\\ge \\operatorname{LT}(\\mu).$$",
@@ -40,7 +23,48 @@
           "title": "Daugherty 等人关于拉丁表加列计数的猜想 6.2",
           "value": "形式化明确给出两种允许列高下的全计数比较，并固定不等式两侧所计数的填表。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "列高等于行数时只延长旧行。列高比行数多一时另添一个单格底行。空分拆的两个端点分别得到空图和单格图，全计数均为一。对较大列高的结果，删去必填一的底行得到从较大列高结果到较小列高结果的单射，因此较大列高的比较可推出较小列高的比较。",
+        "correspondence": {
+          "conclusion": "加列后的拉丁表全计数至少等于原全计数，等号允许。Lean 把原计数写在小于等于号左侧。",
+          "correspondence": "逐条证据覆盖分拆域、列高、逐项加列、合法填法、全计数及最终不等式。以分拆行数展开共轭首部。每行的有限自映射由单射成为置换，列条件比较共同列内的符号下标，符号由下标加一还原。正整数符号的共轭重数与逐行置换的描述互推。",
+          "definitions": "分拆由正部弱递减列表表示。加列使用缺部补零的逐项和。拉丁表是共轭型的固定格子填法，全计数为所有此类填法的基数。对应论文第 3 页分拆及共轭定义、第 4 页逐项加法和定义 2.5、第 7 页第 4 节开头，以及第 10 页命题 4.8 的全计数与约化计数关系。",
+          "hypotheses": "量化任意分拆和整数列高。列高介于原行数和原行数加一之间，包含两个端点，所以 Lean 的自然数列高覆盖同一取值范围。原猜想及冻结目标均无宽性前提。",
+          "reviewer": "site-review-kZjikBHNPafZpgQsvMXji2i3ofU65IpLJe80RIlW0vA",
+          "scope": "按本地冻结 README、Target 和登记快照核对题面、数学、参考文献和归功。英文证据片段锚定 README 题目区，中文题面通过登记快照及业务请求核对。开放状态证据限于论文第一版。Lean 核对为静态语义核对，结论是冻结陈述与来源对应。",
+          "source_statement": "《Counting and Constructing Latin Tableaux》arXiv:2610.29291v1，2026 年 10 月 21 日，第 6 节猜想 6.2，印刷页码和 PDF 页码均为 12。冻结 README 第 5、7 行重述该命题，第 11 行给出出处，第 15 行展开术语。https://arxiv.org/pdf/2610.29291v1#page=12"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。语义核对使用等基数有限类型间单射必为满射及有限类型的自然数基数。提供的 Trureturing 局部快照给出整数填法与同型有限载体的双射，以及猜想 6.3 的特定形状族等式。它们提供定义旁证，冻结目标没有导入这些声明。在所核材料中未见适用于猜想 6.2 全称目标的完整证明或否证。",
+        "domains": "任意有限分拆，包含空分拆。目标以自然数表示正部、行数、列高及计数，并以有限索引表示行、列和符号。每个形状的全计数是有限的。",
+        "evidence": {
+          "audit_sha256": "4153698668335f80c380f13b3dc6d92c7a9b48c4cbcd02c9a3829376822eb778",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ff9cc03b27b76fe2b2cdf4a0ec758fa78e8b3b7ae97cfba2e4b470a222bb0b5"
+        },
+        "nonvacuity": "单格原分拆的全计数为一。两种加列结果分别是单行两格和上行两格、下行一格，具有两种和一种拉丁填法，分别体现严格增加和相等。某形状没有合法填法时，全计数为零。",
+        "preparer": "site-publication-bfeade1f274d2a580a518f2b6cff69276f2ab2b0",
+        "reviewer": "site-review-kZjikBHNPafZpgQsvMXji2i3ofU65IpLJe80RIlW0vA",
+        "source_sha256": "1d8504b43c86827dc13e4802c1c05d9d3fc2fff0bc54e7d5a5ed04bc566b0281",
+        "target_digest": "e47c5985372cc9125421a999f33ba116b2568150fd2511cf2532f1f7bf49f5fa"
+      },
+      "source": {
+        "authors": [
+          "Spencer Daugherty",
+          "Michaela Fahnestock",
+          "Shawn Huxtable",
+          "Michael Larson",
+          "Nourah Al Munayes",
+          "Storey Peacock"
+        ],
+        "locator": "Section 6, Conjecture 6.2, printed and PDF page 12.",
+        "path": "README.md",
+        "prior_credit": "The six paper authors posed this conjecture and report computational verification through size 22. Their preliminaries recall the earlier preservation of wideness under column addition, credited to Chow, Fan, Goemans and Vondrak.",
+        "revision": "bfeade1f274d2a580a518f2b6cff69276f2ab2b0",
+        "sha256": "1d8504b43c86827dc13e4802c1c05d9d3fc2fff0bc54e7d5a5ed04bc566b0281"
+      },
+      "state": "ready",
+      "target_digest": "e47c5985372cc9125421a999f33ba116b2568150fd2511cf2532f1f7bf49f5fa"
     }
   }
 }
